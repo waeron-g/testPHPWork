@@ -50,7 +50,6 @@ class Field
             $type_id = $data['id'];
             $model = new Model();
             $model->set(['title' => $this->name, 'pid' => $this->pid, 'type_id' => $type_id, 'value' => $this->value]);
-            var_dump($data['id']); die;
         }
         else
         {

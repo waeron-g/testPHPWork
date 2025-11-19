@@ -35,6 +35,7 @@ class Process
 
     public function addField(array $field):void
     {
+
         $normalizeField = FieldProvider::getField($field);
         if (!$normalizeField->getError())
         {

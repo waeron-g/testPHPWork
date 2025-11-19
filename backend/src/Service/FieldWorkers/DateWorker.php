@@ -15,8 +15,8 @@ class DateWorker extends FieldWorker
         if ($value == "{{time()}}")
             $value = date('d.m.Y');
 
+        $this->checkError($value);
         $this->value = ValidatorProvider::validate($this->type, $value, $this->configKeys);
-        $this->checkError($this->value);
     }
     protected function checkError(string $value) : void
     {

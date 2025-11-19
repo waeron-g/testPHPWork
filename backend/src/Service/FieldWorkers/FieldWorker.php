@@ -82,8 +82,8 @@ class FieldWorker
         $value = $this->defaultValue;
         if (isset($this->rawField) && isset($this->rawField['value']))
             $value = $this->rawField['value'];
-        $this->value = ValidatorProvider::validate($this->type, $value, $this->configKeys);
         $this->checkError($this->value);
+        $this->value = ValidatorProvider::validate($this->type, $value, $this->configKeys);
     }
 
     protected function setName():void

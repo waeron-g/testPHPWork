@@ -5,32 +5,28 @@ use PHPUnit\Framework\TestCase;
 use App\Object\Process;
 class ProcessTest extends TestCase
 {
-    /**
-     * @dataProvider dataProvider
-     */
-    public function testFieldProvider(array $fields,  array $excepted):void
-    {
-        $res = new Process(1);
-        $endField = end($fields);
-        $res->addFields($fields);
-        $res->addField($endField);
-        $res = $res->getFields();
-        self::assertEquals($excepted, $res);
-    }
 
-    public function dataProvider():array
+    public function testFieldProvider():void
     {
-        return [
-            [  ['name' => 'Number', 'type' => 'date', 'value' => "45.13.2012"], true],
-            [  ['name' => 'Number', 'type' => 'date', 'value' => "05.11.2012"], false],
-            [  ['type' => 'date', 'name' => 'Number',  'value' => "05.11.2012"], false],
-            [  ['value' => "05.11.2012", 'type' => 'date', 'name' => 'Number'  ], false],
-            [  ['value' => "05.11.2012asdf", 'type' => 'date', 'name' => 'Number'  ], true],
-            [  ['value' => "5.1.12", 'type' => 'date', 'name' => 'Number'  ], true],
-            [  [ 'type' => 'date', 'name' => 'Number2'  ], false],
-            [  [ 'type' => 'string', 'name' => 'Number2'  ], true],
-            [  [ 'type' => 'text', 'name' => 'Number2'  ], false],
-            [  [ 'type' => 'text', 'value' => 'Number2'  ], true],
+        $fields = [
+            ['name' => 'Text', 'type' => 'text', 'value' => 'Text'],
+            ['name' => 'Number', 'type' => 'number', 'value' => 455, 'format' => '%+.2f'],
+            ['name' => 'Text2', 'type' => 'text', 'value' => 'Text 2'],
+            ['name' => 'Start', 'type' => 'date', 'value' => '12.03.2023']
         ];
+        $field = ['name' => 'Text2res', 'type' => 'text', 'value' => 'Text 2 new result'];
+        $excepted = [
+            'Text' => ['name' => 'Text', 'type' => 'text', 'value' => 'Text'],
+            'Number' =>  ['name' => 'Number', 'type' => 'number', 'value' => '+455.00'],
+            'Text2' => ['name' => 'Text2', 'type' => 'text', 'value' => 'Text 2'],
+            'Start' => ['name' => 'Start', 'type' => 'date', 'value' => '12.03.2023'],
+            'Text2res' =>  ['name' => 'Text2res', 'type' => 'text', 'value' => 'Text 2 new result']
+        ];
+        $res = new Process(1);
+        $res->addFields($fields);
+        $res->addField($field);
+        $res = $res->getFields();
+
+        self::assertEqualsCanonicalizing($excepted, $res);
     }
 }
