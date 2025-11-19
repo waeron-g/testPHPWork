@@ -1,3 +1,4 @@
 /backend/composer.lock
 /backend/vendor/
 /backend/.composer/
+.idea/
